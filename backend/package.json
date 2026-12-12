@@ -1,6 +1,6 @@
 {
   "name": "ticketforge-backend",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "TicketForge Help Desk Backend API",
   "main": "server.js",
   "scripts": {

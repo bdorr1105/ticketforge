@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Paper,
   Table,
@@ -42,6 +42,8 @@ const COLUMNS = [
   { id: 'comments', label: 'Comments', value: (t) => Number(t.comment_count || 0) },
 ];
 
+const STATUS_VALUES = ['open', 'in_progress', 'pending', 'resolved', 'closed'];
+
 const loadPageSize = () => {
   const saved = localStorage.getItem(PAGE_SIZE_KEY);
   if (saved === 'all') return 'all';
@@ -50,7 +52,16 @@ const loadPageSize = () => {
 
 const TicketList = () => {
   const [tickets, setTickets] = useState([]);
-  const [statusFilter, setStatusFilter] = useState('all');
+  // Status filter lives in the URL (?status=open) so dashboard cards can link to a filtered list
+  const [searchParams, setSearchParams] = useSearchParams();
+  const statusParam = searchParams.get('status');
+  const statusFilter = STATUS_VALUES.includes(statusParam) ? statusParam : 'all';
+  const setStatusFilter = (value) => {
+    const next = new URLSearchParams(searchParams);
+    if (value === 'all') next.delete('status');
+    else next.set('status', value);
+    setSearchParams(next, { replace: true });
+  };
   const [priorityFilter, setPriorityFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('created_at');

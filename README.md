@@ -14,6 +14,7 @@
 ### Ticket Management
 - **Create & Track Tickets**: Submit tickets with subject, description, priority, and attachments
 - **Search & Filter**: Search tickets by number, subject, or customer name; filter by status and priority
+- **Clickable Dashboard Counters**: Click any status card on the dashboard to jump to the ticket list pre-filtered by that status
 - **Sorting & Pagination**: Sort the ticket list by any column (ascending or descending) and page through results with a selectable page size
 - **Ticket Assignment**: Assign tickets to agents/admins
 - **Status Tracking**: Track tickets through open, in progress, pending, resolved, and closed states
@@ -200,7 +201,7 @@ services:
       retries: 5
 
   ticketforge-backend:
-    image: ldscyber/ticketforge-backend:latest  # or use :v1.4.0 for specific version
+    image: ldscyber/ticketforge-backend:latest  # or use :v1.4.1 for specific version
     container_name: ticketforge_backend
     restart: unless-stopped
     ports:
@@ -233,7 +234,7 @@ services:
       - ticketforge_network
 
   ticketforge-webapp:
-    image: ldscyber/ticketforge-webapp:latest  # or use :v1.4.0 for specific version
+    image: ldscyber/ticketforge-webapp:latest  # or use :v1.4.1 for specific version
     container_name: ticketforge_webapp
     restart: unless-stopped
     ports:
@@ -347,14 +348,19 @@ TicketForge uses unified versioning - both frontend and backend images share the
 - **Frontend**: [ldscyber/ticketforge-webapp](https://hub.docker.com/r/ldscyber/ticketforge-webapp)
 
 Available tags:
-  - `latest` - Latest stable release (currently v1.4.0)
+  - `latest` - Latest stable release (currently v1.4.1)
+  - `v1.4.1` - Clickable dashboard status cards that open a filtered ticket list
   - `v1.4.0` - Ticket list column sorting, pagination on the ticket list and dashboard
   - `v1.3.0` - Profile role/group management, assignment dropdown cleanup, password change fixes
   - `v1.2.0` - Unified versioning across frontend and backend
 
 ## Recent Changes
 
-### v1.4.0 (Current)
+### v1.4.1 (Current)
+- **Clickable Dashboard Counters**: Clicking a dashboard card opens the Tickets page filtered by that status (Total Tickets opens the unfiltered list)
+- **Shareable Filtered Views**: The Tickets page status filter is now reflected in the URL (e.g. `/tickets?status=open`), so filtered views can be bookmarked or shared
+
+### v1.4.0
 - **Column Sorting**: Click any column header on the Tickets page to sort ascending or descending (priority and status sort by severity/workflow order; unassigned tickets sort last)
 - **Ticket List Pagination**: Choose 10, 25, 50, 100, or All tickets per page, with page numbers and a result count
 - **Dashboard Pagination**: Recent Tickets now has a page size selector (5, 10, 25, All) with page numbers

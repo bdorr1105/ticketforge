@@ -7,6 +7,7 @@ import {
   Box,
   Card,
   CardContent,
+  CardActionArea,
   Button,
   FormControl,
   InputLabel,
@@ -83,19 +84,24 @@ const Dashboard = () => {
     localStorage.setItem('dashboardPageSize', String(value));
   };
 
-  const StatCard = ({ title, value, icon, color }) => (
+  const StatCard = ({ title, value, icon, color, status }) => (
     <Card>
-      <CardContent>
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Box>
-            <Typography color="textSecondary" gutterBottom variant="body2">
-              {title}
-            </Typography>
-            <Typography variant="h4">{value}</Typography>
+      <CardActionArea
+        onClick={() => navigate(status ? `/tickets?status=${status}` : '/tickets')}
+        sx={{ height: '100%' }}
+      >
+        <CardContent>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Box>
+              <Typography color="textSecondary" gutterBottom variant="body2">
+                {title}
+              </Typography>
+              <Typography variant="h4">{value}</Typography>
+            </Box>
+            <Box sx={{ color }}>{icon}</Box>
           </Box>
-          <Box sx={{ color }}>{icon}</Box>
-        </Box>
-      </CardContent>
+        </CardContent>
+      </CardActionArea>
     </Card>
   );
 
@@ -118,6 +124,7 @@ const Dashboard = () => {
           <StatCard
             title="Open"
             value={stats.open}
+            status="open"
             icon={<Warning sx={{ fontSize: 40 }} />}
             color="error.main"
           />
@@ -126,6 +133,7 @@ const Dashboard = () => {
           <StatCard
             title="In Progress"
             value={stats.inProgress}
+            status="in_progress"
             icon={<HourglassEmpty sx={{ fontSize: 40 }} />}
             color="warning.main"
           />
@@ -134,6 +142,7 @@ const Dashboard = () => {
           <StatCard
             title="Pending"
             value={stats.pending}
+            status="pending"
             icon={<Schedule sx={{ fontSize: 40 }} />}
             color="info.main"
           />
@@ -142,6 +151,7 @@ const Dashboard = () => {
           <StatCard
             title="Resolved"
             value={stats.resolved}
+            status="resolved"
             icon={<CheckCircle sx={{ fontSize: 40 }} />}
             color="success.main"
           />
@@ -150,6 +160,7 @@ const Dashboard = () => {
           <StatCard
             title="Closed"
             value={stats.closed}
+            status="closed"
             icon={<Archive sx={{ fontSize: 40 }} />}
             color="text.secondary"
           />
