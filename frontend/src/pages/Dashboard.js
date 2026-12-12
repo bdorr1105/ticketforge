@@ -8,6 +8,11 @@ import {
   Card,
   CardContent,
   Button,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
+  Pagination,
 } from '@mui/material';
 import {
   ConfirmationNumber,
@@ -30,7 +35,13 @@ const Dashboard = () => {
     resolved: 0,
     closed: 0,
   });
-  const [recentTickets, setRecentTickets] = useState([]);
+  const [allTickets, setAllTickets] = useState([]);
+  const [pageSize, setPageSize] = useState(() => {
+    const saved = localStorage.getItem('dashboardPageSize');
+    if (saved === 'all') return 'all';
+    return ['5', '10', '25'].includes(saved) ? Number(saved) : 5;
+  });
+  const [page, setPage] = useState(1);
   const { user } = useAuth();
   const navigate = useNavigate();
 
@@ -52,10 +63,24 @@ const Dashboard = () => {
         closed: tickets.filter((t) => t.status === 'closed').length,
       });
 
-      setRecentTickets(tickets.slice(0, 5));
+      setAllTickets(tickets);
     } catch (error) {
       console.error('Failed to load dashboard:', error);
     }
+  };
+
+  const pageCount = pageSize === 'all' ? 1 : Math.max(1, Math.ceil(allTickets.length / pageSize));
+  const currentPage = Math.min(page, pageCount);
+  const recentTickets =
+    pageSize === 'all'
+      ? allTickets
+      : allTickets.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+  const handlePageSizeChange = (event) => {
+    const value = event.target.value;
+    setPageSize(value);
+    setPage(1);
+    localStorage.setItem('dashboardPageSize', String(value));
   };
 
   const StatCard = ({ title, value, icon, color }) => (
@@ -181,6 +206,42 @@ const Dashboard = () => {
               </Typography>
             </Box>
           ))
+        )}
+        {allTickets.length > 0 && (
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: 2,
+              mt: 2,
+            }}
+          >
+            <FormControl size="small" sx={{ minWidth: 140 }}>
+              <InputLabel id="dashboard-page-size-label">Show</InputLabel>
+              <Select
+                labelId="dashboard-page-size-label"
+                value={pageSize}
+                label="Show"
+                onChange={handlePageSizeChange}
+              >
+                <MenuItem value={5}>5</MenuItem>
+                <MenuItem value={10}>10</MenuItem>
+                <MenuItem value={25}>25</MenuItem>
+                <MenuItem value="all">All</MenuItem>
+              </Select>
+            </FormControl>
+            {pageSize !== 'all' && pageCount > 1 && (
+              <Pagination
+                count={pageCount}
+                page={currentPage}
+                onChange={(e, value) => setPage(value)}
+                color="primary"
+                shape="rounded"
+              />
+            )}
+          </Box>
         )}
       </Paper>
     </Layout>

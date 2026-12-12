@@ -14,6 +14,7 @@
 ### Ticket Management
 - **Create & Track Tickets**: Submit tickets with subject, description, priority, and attachments
 - **Search & Filter**: Search tickets by number, subject, or customer name; filter by status and priority
+- **Sorting & Pagination**: Sort the ticket list by any column (ascending or descending) and page through results with a selectable page size
 - **Ticket Assignment**: Assign tickets to agents/admins
 - **Status Tracking**: Track tickets through open, in progress, pending, resolved, and closed states
 - **Priority Levels**: Low, medium, high, and urgent priority settings
@@ -199,7 +200,7 @@ services:
       retries: 5
 
   ticketforge-backend:
-    image: ldscyber/ticketforge-backend:latest  # or use :v1.3.0 for specific version
+    image: ldscyber/ticketforge-backend:latest  # or use :v1.4.0 for specific version
     container_name: ticketforge_backend
     restart: unless-stopped
     ports:
@@ -232,7 +233,7 @@ services:
       - ticketforge_network
 
   ticketforge-webapp:
-    image: ldscyber/ticketforge-webapp:latest  # or use :v1.3.0 for specific version
+    image: ldscyber/ticketforge-webapp:latest  # or use :v1.4.0 for specific version
     container_name: ticketforge_webapp
     restart: unless-stopped
     ports:
@@ -346,13 +347,20 @@ TicketForge uses unified versioning - both frontend and backend images share the
 - **Frontend**: [ldscyber/ticketforge-webapp](https://hub.docker.com/r/ldscyber/ticketforge-webapp)
 
 Available tags:
-  - `latest` - Latest stable release (currently v1.3.0)
+  - `latest` - Latest stable release (currently v1.4.0)
+  - `v1.4.0` - Ticket list column sorting, pagination on the ticket list and dashboard
   - `v1.3.0` - Profile role/group management, assignment dropdown cleanup, password change fixes
   - `v1.2.0` - Unified versioning across frontend and backend
 
 ## Recent Changes
 
-### v1.3.0 (Current)
+### v1.4.0 (Current)
+- **Column Sorting**: Click any column header on the Tickets page to sort ascending or descending (priority and status sort by severity/workflow order; unassigned tickets sort last)
+- **Ticket List Pagination**: Choose 10, 25, 50, 100, or All tickets per page, with page numbers and a result count
+- **Dashboard Pagination**: Recent Tickets now has a page size selector (5, 10, 25, All) with page numbers
+- Page size choices are remembered per browser
+
+### v1.3.0
 - **Profile Role & Group Management**: User profile page now displays role and group assignments, editable by admins
 - **Cleaner Assignment Dropdown**: Ticket assignment dropdown no longer shows user roles, just usernames
 - **Fixed Password Change**: Corrected database column reference (`password_hash`) in profile password change
